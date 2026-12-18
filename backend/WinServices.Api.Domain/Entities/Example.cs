@@ -4,20 +4,20 @@ namespace WinServices.Api.Domain.Entities;
 // El ejemplo usa almacenamiento en memoria (sin BD), por lo que no depende de Dapper.
 public sealed class Example : BaseEntity
 {
-    public string Name { get; set; } = string.Empty;
-    public string? Description { get; set; }
+    public string Nombre { get; set; } = string.Empty;
+    public string Categoria { get; set; } = string.Empty;
 
-    public static Example Create(string name, string? description = null)
+    public static Example Create(string nombre, string categoria)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
-        return new Example { Name = name, Description = description };
+        ArgumentException.ThrowIfNullOrWhiteSpace(nombre);
+        return new Example { Nombre = nombre, Categoria = categoria };
     }
 
-    public void Update(string name, string? description = null)
+    public void Update(string nombre, string categoria)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(name);
-        Name = name;
-        Description = description;
+        ArgumentException.ThrowIfNullOrWhiteSpace(nombre);
+        Nombre = nombre;
+        Categoria = categoria;
         UpdatedAt = DateTime.UtcNow;
     }
 }

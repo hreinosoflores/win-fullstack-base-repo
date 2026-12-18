@@ -25,10 +25,10 @@ public sealed class ExampleService : IExampleService
         IValidator<UpdateExampleRequest> updateValidator,
         ILogger<ExampleService> logger)
     {
-        _repository      = repository;
+        _repository = repository;
         _createValidator = createValidator;
         _updateValidator = updateValidator;
-        _logger          = logger;
+        _logger = logger;
     }
 
     public async Task<IEnumerable<ExampleDto>> GetAllAsync(CancellationToken cancellationToken = default)
@@ -55,7 +55,7 @@ public sealed class ExampleService : IExampleService
             return Result<ExampleDto>.Failure(errors);
         }
 
-        var entity = Example.Create(request.Name, request.Description);
+        var entity = Example.Create(request.Nombre, request.Categoria);
         entity.Id = await _repository.CreateAsync(entity, cancellationToken);
 
         _logger.LogInformation("Example creado con ID {Id}", entity.Id);
@@ -78,7 +78,7 @@ public sealed class ExampleService : IExampleService
         if (existing is null)
             return Result<ExampleDto>.Failure($"Example con ID {id} no encontrado.");
 
-        existing.Update(request.Name, request.Description);
+        existing.Update(request.Nombre, request.Categoria);
         await _repository.UpdateAsync(existing, cancellationToken);
 
         return Result<ExampleDto>.Success(existing.ToDto());
@@ -99,8 +99,8 @@ public sealed class ExampleService : IExampleService
     {
         var all = await _repository.GetAllAsync(cancellationToken);
         return all
-            .Where(e => e.Name.Contains(keyword, StringComparison.OrdinalIgnoreCase)
-                     || (e.Description?.Contains(keyword, StringComparison.OrdinalIgnoreCase) ?? false))
+            .Where(e => e.Nombre.Contains(keyword, StringComparison.OrdinalIgnoreCase)
+                     || (e.Categoria?.Contains(keyword, StringComparison.OrdinalIgnoreCase) ?? false))
             .ToDtoList();
     }
 }

@@ -8,7 +8,7 @@ import { environment } from '../../../../environments/environment';
 @Injectable()
 export class EjemploHttpService implements EjemploService {
   private readonly http = inject(HttpClient);
-  private readonly endpoint = `${environment.apiUrl}/ejemplos`;
+  private readonly endpoint = `${environment.apiUrl}/examples`;
 
   listar(): Observable<ItemEjemplo[]> {
     return this.http.get<ItemEjemplo[]>(this.endpoint);

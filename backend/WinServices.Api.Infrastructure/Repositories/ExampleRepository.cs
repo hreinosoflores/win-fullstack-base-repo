@@ -40,8 +40,8 @@ public sealed class ExampleRepository : BaseRepository, IExampleRepository
         using var connection = ConnectionFactory.CreateConnection();
         var parameters = new
         {
-            Name = entity.Name,
-            Description = entity.Description
+            Nombre = entity.Nombre,
+            Categoria = entity.Categoria
         };
 
         return await connection.QuerySingleAsync<int>(
@@ -57,8 +57,8 @@ public sealed class ExampleRepository : BaseRepository, IExampleRepository
         var parameters = new
         {
             Id = entity.Id,
-            Name = entity.Name,
-            Description = entity.Description
+            Nombre = entity.Nombre,
+            Categoria = entity.Categoria
         };
 
         var rows = await connection.ExecuteAsync(

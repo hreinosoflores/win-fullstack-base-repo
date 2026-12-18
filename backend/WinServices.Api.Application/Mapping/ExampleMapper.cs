@@ -10,8 +10,8 @@ public static class ExampleMapper
 {
     public static ExampleDto ToDto(this Example example) => new(
         example.Id,
-        example.Name,
-        example.Description,
+        example.Nombre,
+        example.Categoria,
         example.CreatedAt,
         example.UpdatedAt
     );

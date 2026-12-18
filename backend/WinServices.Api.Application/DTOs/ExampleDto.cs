@@ -2,8 +2,8 @@ namespace WinServices.Api.Application.DTOs;
 
 public sealed record ExampleDto(
     int Id,
-    string Name,
-    string? Description,
+    string Nombre,
+    string? Categoria,
     DateTime CreatedAt,
     DateTime? UpdatedAt
 );

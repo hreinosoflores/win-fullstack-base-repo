@@ -108,8 +108,10 @@ public static class DependencyInjection
         //
         // Ejemplo funcional: consume la API pública JSONPlaceholder (sin API key).
         // Si "ExternalServices:ExampleApi:BaseUrl" está vacío, usa el default público.
-        var exampleApiUrl = configuration["ExternalServices:ExampleApi:BaseUrl"]
-            ?? "https://jsonplaceholder.typicode.com";
+        var configuredExampleApiUrl = configuration["ExternalServices:ExampleApi:BaseUrl"];
+        var exampleApiUrl = string.IsNullOrWhiteSpace(configuredExampleApiUrl)
+            ? "https://jsonplaceholder.typicode.com"
+            : configuredExampleApiUrl.Trim();
         services.AddScoped(_ => new ExampleHttpService(exampleApiUrl, PipelineFactory.Create()));
 
         return services;
