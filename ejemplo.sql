@@ -38,3 +38,30 @@ END
 
 
 GO
+CREATE OR ALTER PROCEDURE dbo.usp_Example_Crear
+    @Nombre    VARCHAR(50),
+    @Categoria VARCHAR(50),
+    @Activo    BIT = 1
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO dbo.Ejemplo (Nombre, Categoria, Activo)
+    OUTPUT INSERTED.Id
+    VALUES (@Nombre, @Categoria, @Activo);
+END
+
+
+GO
+CREATE OR ALTER PROCEDURE dbo.usp_Example_Eliminar
+    @Id INT
+AS
+BEGIN
+    SET NOCOUNT OFF;
+
+    DELETE FROM dbo.Ejemplo
+    WHERE Id = @Id;
+END
+
+
+GO
